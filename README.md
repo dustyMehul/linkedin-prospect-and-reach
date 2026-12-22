@@ -30,7 +30,7 @@ It never sends anything on your behalf.
 You need [Claude Code](https://claude.com/claude-code) and Python 3.10+.
 
 ```bash
-git clone <this repo's URL> linkedin-prospect-and-reach
+git clone https://github.com/dustyMehul/linkedin-prospect-and-reach.git
 cd linkedin-prospect-and-reach
 claude
 ```
