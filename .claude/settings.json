@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/outreach_state.py:*)",
+      "Bash(python tools/outreach_state.py:*)",
+      "Bash(python3 -m unittest:*)",
+      "WebSearch",
+      "WebFetch"
+    ]
+  }
+}

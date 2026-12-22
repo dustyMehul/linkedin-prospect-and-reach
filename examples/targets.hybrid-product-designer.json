@@ -1,0 +1,22 @@
+{
+  "_comment": "Example only (a fictional person). Hybrid in one city, plus remote within Europe.",
+  "function": "product design",
+  "seniority": ["senior", "manager"],
+  "employment": ["full_time"],
+  "candidate_summary": "Product designer, 9 years, 3 as design lead. Designs onboarding and payments flows for consumer apps; runs research and builds design systems. Based in Berlin.",
+  "home": {"city": "Berlin", "country": "Germany"},
+  "work_modes": ["hybrid", "remote"],
+  "work_authorization": ["EU"],
+  "sectors": [
+    {"id": "fintech", "label": "Consumer fintech", "description": "Banking, payments, savings and investing apps", "search_terms": ["neobank", "payments app", "personal finance app"]},
+    {"id": "mobility", "label": "Mobility", "description": "Ride, micromobility and travel booking products", "search_terms": ["mobility startup", "micromobility"]}
+  ],
+  "exclude": ["gambling", "crypto trading"],
+  "stages": ["series_a", "series_b", "series_c"],
+  "size_bands": ["51-200", "201-500"],
+  "regions": {"europe": {"weight": 3}, "uk_ie": {"weight": 1}},
+  "lenses": ["funding", "hiring"],
+  "boosts": [{"id": "design_led", "label": "Founder or exec with a design background", "points": 5}],
+  "home_presence_bonus": 10,
+  "shared_background": []
+}

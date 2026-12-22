@@ -1,0 +1,29 @@
+{
+  "_comment": "Example only (a fictional person). /onboard writes your own copy to profile/targets.json.",
+  "function": "data engineering",
+  "seniority": ["senior", "lead"],
+  "employment": ["full_time", "contract"],
+  "candidate_summary": "Senior data engineer, 7 years. Builds batch and streaming pipelines (Python, SQL, Spark, Kafka, dbt) and the data platforms analytics teams run on. Has led two warehouse migrations. Based in Lisbon, works remotely.",
+  "home": {"city": "Lisbon", "country": "Portugal"},
+  "work_modes": ["remote"],
+  "work_authorization": ["EU"],
+  "sectors": [
+    {"id": "climate", "label": "Climate tech", "description": "Energy, carbon accounting, grid software, EV charging", "search_terms": ["climate tech", "carbon accounting", "grid software", "energy storage"]},
+    {"id": "health_data", "label": "Health data", "description": "Software that moves or analyses clinical and health data", "search_terms": ["health data platform", "clinical data", "digital health"]}
+  ],
+  "exclude": ["crypto and web3", "defence", "companies with fewer than 5 people"],
+  "stages": ["seed", "series_a", "series_b"],
+  "size_bands": ["11-50", "51-200"],
+  "regions": {
+    "uk_ie": {"weight": 2},
+    "europe": {"weight": 2},
+    "us_ca": {"weight": 1}
+  },
+  "lenses": ["funding", "hiring", "expansion"],
+  "boosts": [
+    {"id": "first_data_hire", "label": "No data team yet: would be the first data hire", "points": 10},
+    {"id": "streaming", "label": "Product depends on real-time / streaming data", "points": 5}
+  ],
+  "home_presence_bonus": 10,
+  "shared_background": ["University of Lisbon", "Former employer: a large telecom"]
+}

@@ -1,0 +1,9 @@
+# Your personal data stays on your machine
+profile/
+data/
+*.local.json
+.claude/settings.local.json
+
+__pycache__/
+*.pyc
+.DS_Store

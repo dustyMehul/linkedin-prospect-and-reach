@@ -1,0 +1,19 @@
+{
+  "_comment": "Example only. /onboard writes your own copy to profile/outreach.json.",
+  "send_mode": "assist",
+  "copy_to_clipboard": true,
+  "open_profile": true,
+  "channels": ["linkedin_connection_note", "linkedin_message"],
+  "note_char_limit": 300,
+  "followup_wait_days": 3,
+  "senior_extra_days": 2,
+  "second_nudge_days": 0,
+  "stale_invite_days": 21,
+  "ask": "full-time or contract",
+  "tone": "plain and peer-level; short sentences; no flattery",
+  "humanize": true,
+  "connection_template": "Hi {first_name},\nI'm a {one_line_role}: {three_relevant_skills}, {one_proof_point}.\nI'd like to help {company} with {specific_area}. Is that you, or who should I speak to?",
+  "followup_template": "Hi {first_name},\nThanks for connecting. I'd like to learn more about how {function} works at {company}.\nI've spent {years} years {one_line_background}. I'm looking for a {ask} role. Would there be a fit at {company}?",
+  "approved_facts": ["7 years in data engineering", "led two warehouse migrations"],
+  "never_mention": ["current employer's client names", "salary"]
+}
