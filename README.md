@@ -1,4 +1,6 @@
-# Direct-approach job search with Claude Code
+# linkedin-prospect-and-reach
+
+Find companies likely to need you, then reach the right person on LinkedIn, with Claude Code.
 
 Most good roles never get posted, or get filled before they are. This repo turns
 Claude Code into an assistant for the other route: find companies that are likely
@@ -28,7 +30,8 @@ It never sends anything on your behalf.
 You need [Claude Code](https://claude.com/claude-code) and Python 3.10+.
 
 ```bash
-git clone <this repo> && cd <repo folder>
+git clone <this repo's URL> linkedin-prospect-and-reach
+cd linkedin-prospect-and-reach
 claude
 ```
 
