@@ -25,6 +25,7 @@ Commands:
   adjust       correct a scoring input found later, then re-score
   contact      add / update a person you are reaching out to
   contacts     list people and where each conversation stands
+  next         ranked companies ready for first contact (nobody contacted yet)
   due          follow-ups that are due now, due later, and stale invites
   copy         copy a text file to the clipboard
   open         open a URL in the default browser
@@ -793,6 +794,27 @@ def cmd_adjust(args) -> None:
 
 # ------------------------------------------------------------- contacts
 
+def company_threads(doc: dict, key: str) -> list:
+    """Contacts at this company that aren't closed (drafted ones count: a draft may already be sent)."""
+    if not key:
+        return []
+    return [c for c in doc["contacts"].values() if c.get("domain") == key and c.get("status") != "closed"]
+
+
+def cmd_next(args) -> None:
+    """Ranked companies ready for first contact: best tier, then score; nobody contacted yet."""
+    doc = load(args.state)
+    tiers = ("A", "B", "C") if args.include_c else ("A", "B")
+    ready = [c for c in doc["companies"].values()
+             if c.get("status") in ("verified", "shortlisted") and c.get("tier") in tiers
+             and not any(p.get("domain") == c["domain"] for p in doc["contacts"].values())]
+    ready.sort(key=lambda c: (c.get("status") != "shortlisted", c.get("tier"), -c.get("score", 0), c.get("name", "")))
+    emit([{"rank": i + 1, "name": c["name"], "domain": c["domain"], "tier": c["tier"], "score": c.get("score"),
+           "status": c["status"], "angle": c.get("angle", ""),
+           "decision_maker": next((p for p in (c.get("linkedin") or {}).get("people", []) if p["role"] == "decision_maker"), None)}
+          for i, c in enumerate(ready[: args.limit])])
+
+
 def find_contact(doc: dict, ref: str) -> dict:
     if ref in doc["contacts"]:
         return doc["contacts"][ref]
@@ -812,6 +834,17 @@ def cmd_contact(args) -> None:
             raise SystemExit("contact add needs --name")
         key = domain_key(args.domain) if args.domain else ""
         company = doc["companies"].get(key, {}).get("name") if key else ""
+        url = clean_url(args.url).rstrip("/")
+        same_person = [c for c in doc["contacts"].values() if url and c.get("profile_url", "").rstrip("/") == url]
+        if same_person:
+            raise SystemExit(f"already in contacts: {same_person[0]['id']} ({same_person[0]['status']}); never contact the same person twice")
+        if not args.force:
+            open_threads = company_threads(doc, key)
+            status = doc["companies"].get(key, {}).get("status")
+            if open_threads or status in ("contacted", "replied", "call", "parked", "closed", "rejected"):
+                who = ", ".join(f"{c['name']} ({c['status']})" for c in open_threads) or "no contact on record"
+                raise SystemExit(f"{company or key} is already {status or 'in progress'}: {who}. "
+                                 "Pass --force with --note '<why>' only for a deliberate second person (e.g. a stale invite).")
         cid = slug(args.name) + (f"-{slug(key.split('.')[0])}" if key else "")
         if cid in doc["contacts"]:
             raise SystemExit(f"{cid} already exists; use `contact <action> {cid}`")
@@ -1019,7 +1052,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--file")
     s.add_argument("--date", help="YYYY-MM-DD, default today")
     s.add_argument("--note", default="")
+    s.add_argument("--force", action="store_true", help="add a second person at a company already in progress")
     s.set_defaults(func=cmd_contact)
+
+    s = sub.add_parser("next")
+    s.add_argument("--limit", type=int, default=10)
+    s.add_argument("--include-c", dest="include_c", action="store_true")
+    s.set_defaults(func=cmd_next)
 
     s = sub.add_parser("contacts")
     s.add_argument("--status", choices=CONTACT_STATES)

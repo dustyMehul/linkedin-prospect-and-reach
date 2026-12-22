@@ -195,6 +195,37 @@ class OutreachStateTests(unittest.TestCase):
         self.assertEqual(due["due_now"][0]["kind"], "nudge")
         self.assertEqual(due["stale_invites"][0]["id"], other)
 
+    def test_same_company_or_person_is_never_contacted_twice(self):
+        cid = self.add_contact()
+        with self.assertRaises(SystemExit) as ctx:
+            self.run_cmd("contact", "add", "--name", "Ben Two", "--domain", "gridly.io")
+        self.assertIn("ana-silva-gridly", str(ctx.exception).replace("Ana Silva", "ana-silva-gridly"))
+        with self.assertRaises(SystemExit):  # same profile, even without a company
+            self.run_cmd("contact", "add", "--name", "Ana S", "--url", "https://www.linkedin.com/in/ana/")
+        # a deliberate second person is allowed with --force
+        self.run_cmd("contact", "add", "--name", "Ben Two", "--domain", "gridly.io", "--force", "--note", "Ana's invite went stale")
+        # once every thread is closed and the company is not marked, a fresh contact needs no force
+        self.assertEqual(self.run_cmd("contact", "closed", cid)["status"], "closed")
+
+    def test_company_marked_contacted_by_hand_is_blocked(self):
+        self.run_cmd("ingest", "--shard", "uk_ie:funding", "--run", "r1", payload=[self.hit()])
+        self.run_cmd("status", "gridly.io", "contacted", "--note", "emailed outside the tool")
+        with self.assertRaises(SystemExit):
+            self.run_cmd("contact", "add", "--name", "Ana Silva", "--domain", "gridly.io")
+
+    def test_next_is_ranked_and_skips_contacted(self):
+        self.run_cmd("ingest", "--shard", "uk_ie:funding", "--run", "r1",
+                     payload=[self.hit(), self.hit(name="Beta", domain="beta.io"), self.hit(name="Gamma", domain="gamma.io")])
+        self.run_cmd("record", "--run", "r1", payload=[
+            self.verified(),                                                    # A, 100
+            self.verified(domain="beta.io", boosts=[], remote_signal="unknown", function_team="has_leader"),  # A, 81
+            self.verified(domain="gamma.io", sector_fit="weak", function_team="has_leader", boosts=[], remote_signal="onsite_only"),  # C, 53
+        ])
+        self.assertEqual([r["domain"] for r in self.run_cmd("next")], ["gridly.io", "beta.io"])
+        self.assertEqual(len(self.run_cmd("next", "--include-c")), 3)
+        self.run_cmd("contact", "add", "--name", "Ana Silva", "--domain", "gridly.io")
+        self.assertEqual([r["domain"] for r in self.run_cmd("next")], ["beta.io"])
+
     def test_draft_is_stored(self):
         cid = self.add_contact()
         draft = self.root / "d.txt"

@@ -12,10 +12,12 @@ It does four things:
 2. **Finds companies.** It searches news and job boards for companies in your
    sectors and regions that just raised money, are hiring for your kind of role,
    or are expanding. It checks each one on its own, scores it for fit, and
-   remembers what it has seen, so every run brings new names.
+   remembers what it has seen, so every run brings new names. Companies are
+   ranked into tiers (A, B, C) so you start with the best fits.
 3. **Drafts your outreach.** For each company it picks the person to contact,
    writes a short note in your voice, copies it to your clipboard and opens their
-   LinkedIn profile. You click Send.
+   LinkedIn profile. You click Send. It keeps one conversation per company, so
+   you never message the same company or person twice by accident.
 4. **Reminds you to follow up.** It tracks who accepted and when, waits a few days
    (3 by default, longer for senior people), then drafts the follow-up.
 
@@ -75,4 +77,7 @@ tests/            python3 -m unittest discover -s tests
 
 ## Credits
 
-The bundled `humanizer` skill is MIT licensed; see its own header.
+- **[Humanizer](https://github.com/blader/humanizer)** by blader (MIT): bundled in
+  `.claude/skills/humanizer/`. It rewrites drafts so they don't read as
+  AI-written. All credit for it goes to its author; see that repo for the latest
+  version.

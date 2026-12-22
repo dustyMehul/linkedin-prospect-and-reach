@@ -36,8 +36,11 @@ voice samples, approved facts, never-mention list). Missing? Offer `/onboard`.
 ## One company at a time
 
 1. Pick the next company:
-   `python3 tools/outreach_state.py list --status verified --limit 10` (Tier A
-   first, then B). Skip any in `parked`, `closed`, `contacted`.
+   `python3 tools/outreach_state.py next --limit 10`. It's already ranked:
+   shortlisted first, then Tier A, then B, best score first. It leaves out any
+   company where someone has already been contacted (or drafted), and anything
+   parked, closed or rejected. Go down the list in order unless the user picks
+   another.
 2. Show a 4-line brief: what they do, the signal, the angle, the person.
 3. **Pick the person.** Use the `decision_maker` from the LinkedIn check. If
    there's none, ask the user to find one (or run `/prospect linkedin`). Order of
@@ -48,6 +51,13 @@ voice samples, approved facts, never-mention list). Missing? Offer `/onboard`.
    ```bash
    python3 tools/outreach_state.py contact add --name "<Name>" --title "<Title>" --url "<profile URL>" --domain <domain> --senior <yes if founder/C-level/VP>
    ```
+   **One company, one open conversation.** The tool refuses a second person at
+   a company that's already in progress, and it never lets the same profile be
+   added twice. If it refuses, tell the user who was contacted and when. Don't
+   draft anything. Use `--force --note "<why>"` only when the user decides to try
+   a second person on purpose (for example, the first invite went stale or
+   that person said to talk to someone else). Then close the first thread with
+   `contact closed <id>`.
 5. **Draft** (rules below). Write it to `data/tmp/draft.txt`, run it through
    the `humanizer` skill if `humanize` is true, and check the length against
    `note_char_limit` (300 for a LinkedIn connection note; count it).
